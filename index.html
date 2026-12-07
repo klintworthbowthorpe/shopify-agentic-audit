@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Shopify Agentic Storefronts &amp; Meta Muse Catalog Readiness Audit</title>
+<title>Shopify Liquid JSON-LD Conflict &amp; Agentic Storefront Audit (2026)</title>
+<meta name="description" content="Client-side Shopify JSON-LD, GMC schema, and Agentic Storefront readiness checker for Shopify/SEO agencies and DTC stores. Zero uploads, zero tracking." />
 <style>
   :root {
     --bg: #0b1020; --card: #131b31; --border: #233055; --text: #edf2ff;
@@ -13,9 +14,9 @@
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
   .wrap { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
   .badge { display: inline-block; background: rgba(56,189,248,.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,.4); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
-  h1 { font-size: 32px; line-height: 1.2; margin: 14px 0 10px; }
-  .sub { color: var(--muted); font-size: 16px; max-width: 740px; margin-bottom: 28px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  h1 { font-size: 30px; line-height: 1.22; margin: 14px 0 10px; }
+  .sub { color: var(--muted); font-size: 15.5px; max-width: 760px; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 22px; }
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
   .card h2 { font-size: 18px; margin: 0 0 12px; }
   .kpi { font-size: 28px; font-weight: 700; margin: 4px 0; }
@@ -31,19 +32,24 @@
   table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
   th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
   th { color: var(--muted); font-weight: 600; }
-  .cta-box { background: linear-gradient(135deg, #102a43, #131b31); border: 1px solid #2b6cb0; border-radius: 16px; padding: 26px; margin-top: 24px; }
-  .btn { display: inline-block; background: var(--accent); color: #071224; text-decoration: none; font-weight: 700; padding: 11px 20px; border-radius: 10px; margin-top: 12px; }
-  .btn:hover { opacity: .92; }
+  .cta-box { background: linear-gradient(135deg, #102a43, #131b31); border: 1px solid #2b6cb0; border-radius: 16px; padding: 24px; margin-top: 24px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .btn { display: inline-block; background: var(--accent); color: #071224; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 10px; font-size: 14px; }
+  .btn-sec { background: rgba(56,189,248,.14); border: 1px solid rgba(56,189,248,.45); color: #bae6fd; cursor: pointer; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; }
+  .btn:hover, .btn-sec:hover { opacity: .92; }
+  pre { background: #070d18; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 12.5px; color: #cbd5e1; margin: 12px 0 0; white-space: pre-wrap; }
   code { background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 5px; font-size: 12px; }
+  .copy-msg { font-size: 13px; color: var(--ok); margin-top: 8px; min-height: 1.2em; }
+  footer { margin-top: 28px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
+  footer a { color: #7dd3fc; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <span class="badge">SHOPIFY AGENTIC STOREFRONTS · META MUSE &amp; AI SHOPPING CHECKOUT AUDIT (2026)</span>
-  <h1>Shopify Agentic Catalog &amp; Checkout Readiness Calculator</h1>
+  <span class="badge">SHOPIFY LIQUID JSON-LD · AGENCY OVERFLOW &amp; AGENTIC STOREFRONTS AUDIT (2026)</span>
+  <h1>Shopify Structured Data &amp; Agentic Checkout Readiness</h1>
   <p class="sub">
-    Built for North American DTC Shopify brands ($80–$450+ AOV). Autonomous shopping agents (Meta Muse, ChatGPT Shopping, Perplexity Buy)
-    bypass stores missing variant SKUs, GTINs, or machine-readable return/shipping schema—and client-side GA4 pixels never fire inside agentic checkouts.
+    Built for <strong>Shopify / technical SEO agencies (overflow Liquid engineering)</strong> and DTC stores ($80–$450+ AOV) fixing duplicate <code>Product</code> JSON-LD blocks, GMC schema rejections, missing variant SKUs/GTINs, and agentic attribution blind spots. Runs 100% locally in your browser.
   </p>
 
   <div class="grid">
@@ -65,18 +71,18 @@
   </div>
 
   <div class="card">
-    <h2>1. Interactive Shopify Agentic Readiness Self-Assessment</h2>
+    <h2>1. Interactive Shopify Schema &amp; Catalog Self-Assessment</h2>
     <label class="check-item">
       <input type="checkbox" class="chk" data-pts="25" />
       <span><strong>Complete Variant SKUs &amp; Product Taxonomy (25 pts):</strong> 100% of Top-20 hero SKUs expose clean <code>sku</code>, <code>product_type</code>, and &ge;80-char structured specs in Shopify Catalog / <code>/products.json</code>.</span>
     </label>
     <label class="check-item">
       <input type="checkbox" class="chk" data-pts="25" />
-      <span><strong>Product &amp; Offer JSON-LD + GTIN/MPN (25 pts):</strong> Product pages render valid <code>Product</code> + <code>Offer</code> JSON-LD with global <code>gtin13</code>/<code>mpn</code> identifiers for autonomous SKU matching.</span>
+      <span><strong>Conflict-Free ProductGroup JSON-LD &amp; Valid GTIN (25 pts):</strong> Single unified <code>Product</code>/<code>ProductGroup</code> block (no duplicate theme + review/SEO app blocks, no internal SKU stuffed into <code>gtin</code>, no fake <code>aggregateRating</code> on 0-review items).</span>
     </label>
     <label class="check-item">
       <input type="checkbox" class="chk" data-pts="25" />
-      <span><strong>Machine-Readable Return &amp; Shipping Schema (25 pts):</strong> Offer JSON-LD embeds <code>hasMerchantReturnPolicy</code> and <code>shippingDetails</code> (<code>OfferShippingDetails</code>) so agents can verify buyer protection.</span>
+      <span><strong>Machine-Readable Return &amp; Shipping Schema (25 pts):</strong> Offer JSON-LD embeds valid <code>hasMerchantReturnPolicy</code>, <code>OfferShippingDetails</code>, <code>priceCurrency</code>, and <code>schema.org/InStock</code> values.</span>
     </label>
     <label class="check-item">
       <input type="checkbox" class="chk" data-pts="15" />
@@ -114,18 +120,36 @@
   </div>
 
   <div class="cta-box">
-    <h2 style="margin-top:0;">Fixed-Scope Shopify Agentic Readiness Package — $750 Flat</h2>
+    <h2 style="margin-top:0;">Fixed-Scope Liquid Schema &amp; Overflow Patch — $500–$750 Flat</h2>
     <p class="muted" style="font-size:14px; color:#c8d4f0;">
-      Delivered asynchronously within 5 business days as clean Liquid snippets, enriched CSV/API updates, and verification tests—no monthly agency retainer required:
+      Built for Shopify/SEO agencies offloading multi-store Liquid cleanup and merchants fixing live GMC/Schema errors.
+      Delivered asynchronously within 3–5 business days (50% kickoff / 50% on verified Rich Results &amp; JSON-LD validation, 7-day post-deploy warranty):
     </p>
     <ul style="margin:10px 0 14px; padding-left:20px; color:#d8e2fa; font-size:14px;">
-      <li><strong>Top-20 Hero SKU Catalog Cleanup</strong>: Deterministic SKU, GTIN/MPN, <code>product_type</code>, and structured spec enrichment ready for Shopify import.</li>
-      <li><strong>Drop-In Liquid JSON-LD Schema Patch</strong>: Validated <code>Product</code>, <code>Offer</code>, <code>hasMerchantReturnPolicy</code>, and <code>OfferShippingDetails</code> snippets.</li>
-      <li><strong>Server-Side Agentic Attribution Starter</strong>: Lightweight webhook/Order-tag recipe to track Meta Muse &amp; Agentic orders missed by GA4.</li>
+      <li><strong>$500 Single-Store Liquid Schema Patch</strong>: Strip conflicting theme/review-app JSON-LD blocks and ship a single clean <code>ProductGroup</code> + <code>hasMerchantReturnPolicy</code> + <code>OfferShippingDetails</code> snippet.</li>
+      <li><strong>$750 Full Catalog &amp; Attribution Kit</strong>: Includes Top-20 Hero SKU/GTIN enrichment CSV plus server-side Shopify Order Webhook attribution recipe.</li>
     </ul>
-    <a class="btn" href="https://tally.so/r/aO6Q1b" target="_blank" rel="noopener">Request Your 1-Page Storefront Gap Sheet (15s Form) &rarr;</a>
-    <div class="muted" style="margin-top:12px;">Independent technical engineering audit &middot; Contact: klintworthbowthorpe@gmail.com</div>
+    <p class="muted" style="color:#dbe6ff;">No form wall or screenshot uploads: send one public product URL and receive a line-by-line JSON-LD conflict diff within 24 hours.</p>
+    <div class="row">
+      <a class="btn" href="mailto:klintworthbowthorpe@gmail.com?subject=Shopify%20JSON-LD%20Patch%20Inquiry&amp;body=Public%20Product%20URL%3A%20https%3A%2F%2F%0AIssue%20(duplicate%20schema%20%2F%20GTIN%20%2F%20agency%20overflow)%3A%20">
+        Email 1 Product URL for Free Conflict Diff &rarr;
+      </a>
+      <button class="btn-sec" type="button" onclick="copyIntake()">Copy 2-Line Email Template</button>
+    </div>
+    <pre id="intakeTpl">To: klintworthbowthorpe@gmail.com
+Subject: Shopify JSON-LD Patch Inquiry
+Public Product URL: https://...
+Issue (duplicate schema / GTIN / agency overflow):</pre>
+    <div class="copy-msg" id="copyMsg"></div>
   </div>
+
+  <footer>
+    Operated by <strong>Bowthorpe Klintworth</strong> (Independent Software Engineer) &middot;
+    <a href="https://github.com/klintworthbowthorpe/shopify-agentic-audit">Public Source Repo</a> &middot;
+    <a href="https://github.com/klintworthbowthorpe">GitHub Engineer Profile</a> &middot;
+    <a href="https://klintworthbowthorpe.github.io/">Portfolio Hub</a> &middot;
+    Client-side only: zero uploads, zero cookies, zero URL retention.
+  </footer>
 </div>
 
 <script>
@@ -147,7 +171,21 @@
       riskPill.className = 'pill high';
     }
   }
+  function copyIntake() {
+    const txt = document.getElementById('intakeTpl').innerText;
+    const msg = document.getElementById('copyMsg');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() {
+        msg.textContent = '2-line template copied! Paste into your email client.';
+      }).catch(function() {
+        msg.textContent = 'Copy manually from the template box above.';
+      });
+    } else {
+      msg.textContent = 'Copy manually from the template box above.';
+    }
+  }
   chks.forEach(c => c.addEventListener('change', recalc));
+  recalc();
 </script>
 </body>
 </html>
